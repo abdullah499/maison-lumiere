@@ -28,8 +28,20 @@ import './image-slot.js';
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "accent": "bordeaux",
-  "device": "desktop"
+  "device": "auto"
 }/*EDITMODE-END*/;
+
+// Hook that tracks whether the viewport is narrow enough to be treated as mobile.
+function useViewportIsMobile(breakpoint = 900) {
+  const get = () => typeof window !== 'undefined' && window.innerWidth < breakpoint;
+  const [isMobile, setIsMobile] = React.useState(get);
+  React.useEffect(() => {
+    const onResize = () => setIsMobile(get());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [breakpoint]);
+  return isMobile;
+}
 
 // ─── Routers ───────────────────────────────────────────────────────────
 function MobilePageRouter() {
@@ -180,21 +192,31 @@ function DesktopShell() {
 function App() {
   const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
   const accentKey = ACCENTS[tweaks.accent] ? tweaks.accent : 'bordeaux';
-  const isMobile = tweaks.device !== 'desktop';
+  const viewportIsMobile = useViewportIsMobile(900);
+  const isMobile = tweaks.device === 'mobile' ? true
+                 : tweaks.device === 'desktop' ? false
+                 : viewportIsMobile;
+  // True mobile viewport: skip the simulated iOS frame and render the mobile
+  // page directly. The iOS frame is a presentation device for desktop demos.
+  const useNativeMobile = isMobile && viewportIsMobile;
 
   return (
     <ThemeProvider accentKey={accentKey}>
       {isMobile ? (
-        <div style={{
-          minHeight: '100vh', width: '100%',
-          background: '#1a1416',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: '24px 12px', boxSizing: 'border-box',
-        }}>
-          <IOSDevice width={402} height={874} title="maisonlumiere.com">
-            <MobileShell />
-          </IOSDevice>
-        </div>
+        useNativeMobile ? (
+          <MobileShell />
+        ) : (
+          <div style={{
+            minHeight: '100vh', width: '100%',
+            background: '#1a1416',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            padding: '24px 12px', boxSizing: 'border-box',
+          }}>
+            <IOSDevice width={402} height={874} title="maisonlumiere.com">
+              <MobileShell />
+            </IOSDevice>
+          </div>
+        )
       ) : (
         <DesktopBrowserFrame>
           <DesktopShell />
@@ -230,6 +252,7 @@ function App() {
             label="View"
             value={tweaks.device}
             options={[
+              { value: 'auto',    label: 'Auto' },
               { value: 'mobile',  label: 'Mobile' },
               { value: 'desktop', label: 'Desktop' },
             ]}
