@@ -218,9 +218,7 @@ function App() {
           </div>
         )
       ) : (
-        <DesktopBrowserFrame>
-          <DesktopShell />
-        </DesktopBrowserFrame>
+        <DesktopShell />
       )}
 
       <TweaksPanel title="Tweaks">
