@@ -1,8 +1,3 @@
-import React from 'react';
-import { MLButton } from '../components.jsx';
-import { FeatureHero, TreatmentJourney } from '../features.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — Treatment Journey page (uses TreatmentJourney widget).
 
 function Journey({ compact = false }) {
@@ -86,4 +81,4 @@ function Journey({ compact = false }) {
   );
 }
 
-export { Journey };
+Object.assign(window, { Journey });

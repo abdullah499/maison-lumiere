@@ -1,5 +1,3 @@
-import React from 'react';
-
 // Maison Lumière — design tokens, theme, fonts, accent system, hash router.
 
 // Accent presets — bordeaux (default), champagne, midnight.
@@ -64,4 +62,4 @@ if (typeof document !== 'undefined' && !document.getElementById('ml-fonts')) {
   document.head.appendChild(link);
 }
 
-export { ACCENTS, TOKENS, ThemeCtx, ThemeProvider, nav, useHashRoute, useTheme };
+Object.assign(window, { ACCENTS, TOKENS, ThemeCtx, useTheme, ThemeProvider, useHashRoute, nav });

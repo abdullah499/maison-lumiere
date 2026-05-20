@@ -1,15 +1,3 @@
-import React from 'react';
-import { BeforeAfter, Eyebrow, FAQItem, MLButton, Ornament, Stripe } from '../components.jsx';
-import { Gallery } from '../pages-features/gallery.jsx';
-import { About, TEAM } from '../pages/about.jsx';
-import { Contact } from '../pages/contact.jsx';
-import { Insurance } from '../pages/insurance.jsx';
-import { Journal } from '../pages/journal.jsx';
-import { Reviews } from '../pages/reviews.jsx';
-import { SERVICE_DETAIL, SERVICE_DETAIL_SLUGS, ServiceDetail, useServiceSlug } from '../pages/service-detail.jsx';
-import { SERVICES, Services } from '../pages/services.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — DESKTOP inner pages.
 // Services, ServiceDetail, About, Insurance, Reviews, Journal, Contact.
 
@@ -445,4 +433,4 @@ function DAbout() {
   );
 }
 
-export { DAbout, DPageHero, DServiceDetail, DServices };
+Object.assign(window, { DPageHero, DServices, DServiceDetail, DAbout });

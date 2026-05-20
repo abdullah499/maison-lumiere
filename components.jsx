@@ -1,6 +1,3 @@
-import React from 'react';
-import { useTheme } from './tokens.jsx';
-
 // Maison Lumière — shared UI building blocks.
 
 function MLButton({ children, variant = 'primary', size = 'md', onClick, full = false, as = 'button', href, target, rel, style = {}, icon }) {
@@ -276,4 +273,6 @@ function SubscribeButton({ variant = 'primary', full = false, size = 'md', style
   );
 }
 
-export { BeforeAfter, Eyebrow, FAQItem, MLButton, Monogram, Ornament, Rule, SectionHead, Stars, Stripe, SubscribeButton };
+Object.assign(window, {
+  MLButton, SubscribeButton, Eyebrow, SectionHead, Stripe, Monogram, Rule, Ornament, BeforeAfter, FAQItem, Stars,
+});

@@ -1,7 +1,3 @@
-import React from 'react';
-import { Eyebrow, FAQItem, SectionHead } from '../components.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — Contact page (booking, directions, FAQ).
 
 function Contact() {
@@ -233,4 +229,4 @@ function Contact() {
   );
 }
 
-export { Contact };
+Object.assign(window, { Contact });

@@ -1,8 +1,3 @@
-import React from 'react';
-import { BeforeAfter, Eyebrow, MLButton, Ornament, SectionHead, Stripe } from '../components.jsx';
-import { Gallery } from '../pages-features/gallery.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — Services index page.
 
 const SERVICES = [
@@ -113,4 +108,4 @@ function Services() {
   );
 }
 
-export { SERVICES, Services };
+Object.assign(window, { Services, SERVICES });

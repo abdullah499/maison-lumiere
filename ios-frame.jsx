@@ -1,5 +1,3 @@
-import React from 'react';
-import { nav } from './tokens.jsx';
 
 // iOS.jsx — Simplified iOS 26 (Liquid Glass) device frame
 // Based on the iOS 26 UI Kit + Figma status bar spec. No assets, no deps.
@@ -335,4 +333,6 @@ function IOSKeyboard({ dark = false }) {
   );
 }
 
-export { IOSDevice, IOSGlassPill, IOSKeyboard, IOSList, IOSListRow, IOSNavBar, IOSStatusBar };
+Object.assign(window, {
+  IOSDevice, IOSStatusBar, IOSNavBar, IOSGlassPill, IOSList, IOSListRow, IOSKeyboard,
+});

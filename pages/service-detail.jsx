@@ -1,10 +1,3 @@
-import React from 'react';
-import { BeforeAfter, FAQItem, MLButton, Ornament, SectionHead, Stripe } from '../components.jsx';
-import { About } from './about.jsx';
-import { Insurance } from './insurance.jsx';
-import { Services } from './services.jsx';
-import { useHashRoute, useTheme } from '../tokens.jsx';
-
 // Maison Lumière — Service detail page. Data-driven: 5 services in SERVICE_DETAIL.
 // The selected slug is read from the hash route ("service/<slug>").
 // All five entries written in the voice of a working US cosmetic-dentistry practice.
@@ -428,4 +421,4 @@ function ServiceDetail() {
   );
 }
 
-export { SERVICE_DETAIL, SERVICE_DETAIL_SLUGS, ServiceDetail, useServiceSlug };
+Object.assign(window, { ServiceDetail, SERVICE_DETAIL, SERVICE_DETAIL_SLUGS, useServiceSlug });

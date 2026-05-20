@@ -1,7 +1,3 @@
-import React from 'react';
-import { Eyebrow, MLButton, Stars } from '../components.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — Reviews page.
 
 const REVIEWS = [
@@ -164,4 +160,4 @@ function Reviews() {
   );
 }
 
-export { REVIEWS, Reviews };
+Object.assign(window, { Reviews, REVIEWS });

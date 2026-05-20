@@ -1,7 +1,3 @@
-import React from 'react';
-import { Eyebrow, MLButton, Ornament, SectionHead, Stripe } from '../components.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — About / The Studio (team page).
 
 const TEAM = [
@@ -150,4 +146,4 @@ function About() {
   );
 }
 
-export { About, TEAM };
+Object.assign(window, { About, TEAM });

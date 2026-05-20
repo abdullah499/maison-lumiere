@@ -1,16 +1,3 @@
-import React from 'react';
-import { BeforeAfter, Eyebrow, MLButton, Ornament, SectionHead, Stars, Stripe } from '../components.jsx';
-import { Calculator } from '../pages-features/calculator.jsx';
-import { Compare } from '../pages-features/compare.jsx';
-import { Finder } from '../pages-features/finder.jsx';
-import { Journey } from '../pages-features/journey.jsx';
-import { About } from './about.jsx';
-import { Insurance } from './insurance.jsx';
-import { Journal } from './journal.jsx';
-import { Reviews } from './reviews.jsx';
-import { Services } from './services.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — Home page.
 
 function Home() {
@@ -318,4 +305,4 @@ function Home() {
   );
 }
 
-export { Home };
+Object.assign(window, { Home });

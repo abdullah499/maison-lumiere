@@ -1,25 +1,13 @@
-import React from 'react';
-import { MLButton, Monogram } from './components.jsx';
-import { Calculator } from './pages-features/calculator.jsx';
-import { Compare } from './pages-features/compare.jsx';
-import { Finder } from './pages-features/finder.jsx';
-import { Journey } from './pages-features/journey.jsx';
-import { Contact } from './pages/contact.jsx';
-import { Home } from './pages/home.jsx';
-import { Insurance } from './pages/insurance.jsx';
-import { Journal } from './pages/journal.jsx';
-import { Reviews } from './pages/reviews.jsx';
-import { Services } from './pages/services.jsx';
-import { nav, useTheme } from './tokens.jsx';
-
 // Maison Lumière — site chrome (header, mobile drawer menu, footer).
 
 const NAV_LINKS = [
   { id: 'home',      label: 'Home' },
   { id: 'services',  label: 'Services' },
-  { id: 'about',     label: 'The Studio' },
+  { id: 'plan',      label: 'Plan' },
+  { id: 'journey',   label: 'Journey' },
+  { id: 'stories',   label: 'Stories' },
   { id: 'insurance', label: 'Insurance' },
-  { id: 'reviews',   label: 'Reviews' },
+  { id: 'about',     label: 'The Studio' },
   { id: 'journal',   label: 'Journal' },
   { id: 'contact',   label: 'Contact' },
 ];
@@ -29,7 +17,7 @@ const TOOL_LINKS = [
   { id: 'calculator', label: 'Cost Calculator' },
   { id: 'compare',    label: 'Compare' },
   { id: 'gallery',    label: 'Before · After' },
-  { id: 'journey',    label: 'The Journey' },
+  { id: 'reviews',    label: 'All reviews' },
 ];
 
 function Header({ onMenu, route }) {
@@ -240,4 +228,4 @@ function Footer() {
   );
 }
 
-export { Drawer, Footer, Header, NAV_LINKS, TOOL_LINKS };
+Object.assign(window, { Header, Drawer, Footer, NAV_LINKS, TOOL_LINKS });

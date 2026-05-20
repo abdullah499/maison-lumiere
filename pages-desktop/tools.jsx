@@ -1,12 +1,3 @@
-import React from 'react';
-import { Eyebrow, FAQItem, MLButton, Ornament, Stars, Stripe, SubscribeButton } from '../components.jsx';
-import { DPageHero } from './services-about.jsx';
-import { Contact } from '../pages/contact.jsx';
-import { Insurance, PLAN_COVERAGE, PLAN_TIERS } from '../pages/insurance.jsx';
-import { Journal, POSTS } from '../pages/journal.jsx';
-import { REVIEWS, Reviews } from '../pages/reviews.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — DESKTOP Insurance, Reviews, Journal, Contact.
 
 // ═══ DESKTOP INSURANCE ════════════════════════════════════════════════
@@ -709,4 +700,4 @@ function DContact() {
   );
 }
 
-export { DContact, DInsurance, DJournal, DReviews };
+Object.assign(window, { DInsurance, DReviews, DJournal, DContact });

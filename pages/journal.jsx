@@ -1,8 +1,3 @@
-import React from 'react';
-import { Eyebrow, Ornament, Stripe, SubscribeButton } from '../components.jsx';
-import { Insurance } from './insurance.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — Journal (blog) page.
 
 const POSTS = [
@@ -152,4 +147,4 @@ function Journal() {
   );
 }
 
-export { Journal, POSTS };
+Object.assign(window, { Journal, POSTS });

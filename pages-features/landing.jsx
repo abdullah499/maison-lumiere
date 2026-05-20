@@ -1,11 +1,3 @@
-import React from 'react';
-import { BeforeAfter, Eyebrow, FAQItem, MLButton, Ornament, Stars } from '../components.jsx';
-import { TreatmentJourney } from '../features.jsx';
-import { Journey } from './journey.jsx';
-import { About } from '../pages/about.jsx';
-import { Insurance, PLAN_COVERAGE, PLAN_TIERS } from '../pages/insurance.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — Ad Landing Page (v2).
 // Applies 6P's conversion framework: Problem → Promise → Proof → Picture → Push → Price.
 // AIDA structure for top of page, PAS for mid-page agitation.
@@ -1307,4 +1299,4 @@ function L_FinalCTA({ compact, px }) {
   );
 }
 
-export { Landing };
+Object.assign(window, { Landing });

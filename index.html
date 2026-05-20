@@ -4,11 +4,6 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Maison Lumière — Cosmetic Dentistry</title>
-  <meta name="description" content="TODO">
-  <meta property="og:title" content="TODO">
-  <meta property="og:description" content="TODO">
-  <meta property="og:image" content="TODO">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -21,6 +16,54 @@
 </head>
 <body>
   <div id="root"></div>
-  <script type="module" src="/app.jsx"></script>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <!-- Web components -->
+  <script src="image-slot.js"></script>
+
+  <!-- Foundations -->
+  <script type="text/babel" src="tokens.jsx"></script>
+  <script type="text/babel" src="components.jsx"></script>
+  <script type="text/babel" src="features.jsx"></script>
+  <script type="text/babel" src="nav.jsx"></script>
+
+  <!-- Pages — mobile -->
+  <script type="text/babel" src="pages/home.jsx"></script>
+  <script type="text/babel" src="pages/services.jsx"></script>
+  <script type="text/babel" src="pages/service-detail.jsx"></script>
+  <script type="text/babel" src="pages/about.jsx"></script>
+  <script type="text/babel" src="pages/insurance.jsx"></script>
+  <script type="text/babel" src="pages/reviews.jsx"></script>
+  <script type="text/babel" src="pages/journal.jsx"></script>
+  <script type="text/babel" src="pages/contact.jsx"></script>
+
+  <!-- Desktop chrome + pages -->
+  <script type="text/babel" src="desktop-nav.jsx"></script>
+  <script type="text/babel" src="pages-desktop/home.jsx"></script>
+  <script type="text/babel" src="pages-desktop/services-about.jsx"></script>
+  <script type="text/babel" src="pages-desktop/tools.jsx"></script>
+
+  <!-- Feature pages (adaptive — mobile + desktop) -->
+  <script type="text/babel" src="pages-features/finder.jsx"></script>
+  <script type="text/babel" src="pages-features/calculator.jsx"></script>
+  <script type="text/babel" src="pages-features/compare.jsx"></script>
+  <script type="text/babel" src="pages-features/gallery.jsx"></script>
+  <script type="text/babel" src="pages-features/journey.jsx"></script>
+  <script type="text/babel" src="pages-features/landing.jsx"></script>
+
+  <!-- Helping Patients suite (composes the features above) -->
+  <script type="text/babel" src="pages-features/plan.jsx"></script>
+  <script type="text/babel" src="pages-features/journey-page.jsx"></script>
+  <script type="text/babel" src="pages-features/stories.jsx"></script>
+
+  <!-- Frames + tweaks -->
+  <script type="text/babel" src="ios-frame.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+
+  <!-- App root (must be last) -->
+  <script type="text/babel" src="app.jsx"></script>
 </body>
 </html>

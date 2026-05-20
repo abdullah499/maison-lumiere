@@ -1,8 +1,3 @@
-import React from 'react';
-import { BeforeAfter, MLButton } from '../components.jsx';
-import { FeatureHero } from '../features.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — Before/After Gallery. Adaptive grid of sliders.
 
 const GALLERY_CASES = [
@@ -118,4 +113,4 @@ function Gallery({ compact = false }) {
   );
 }
 
-export { GALLERY_CASES, Gallery };
+Object.assign(window, { Gallery, GALLERY_CASES });

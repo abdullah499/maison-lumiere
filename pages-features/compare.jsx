@@ -1,9 +1,3 @@
-import React from 'react';
-import { Eyebrow, MLButton } from '../components.jsx';
-import { ComparisonTable, FeatureHero, ReviewsWidget } from '../features.jsx';
-import { Finder } from './finder.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — Treatment Comparison page (uses ComparisonTable widget).
 
 function Compare({ compact = false }) {
@@ -61,4 +55,4 @@ function Compare({ compact = false }) {
   );
 }
 
-export { Compare };
+Object.assign(window, { Compare });

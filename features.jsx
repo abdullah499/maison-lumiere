@@ -1,11 +1,3 @@
-import React from 'react';
-import { Eyebrow, Stars } from './components.jsx';
-import { Header } from './nav.jsx';
-import { Compare } from './pages-features/compare.jsx';
-import { Journey } from './pages-features/journey.jsx';
-import { Reviews } from './pages/reviews.jsx';
-import { useTheme } from './tokens.jsx';
-
 // Maison Lumière — shared feature widgets (Journey, ComparisonTable, ReviewsWidget, FeatureHero).
 
 // ─── Adaptive page hero (works on mobile + desktop) ────────────────────
@@ -375,4 +367,7 @@ function ReviewsWidget({ compact = false }) {
   );
 }
 
-export { COMPARE_ROWS, ComparisonTable, FeatureHero, JOURNEYS, JOURNEY_KEYS, ReviewsWidget, TreatmentJourney };
+Object.assign(window, {
+  FeatureHero, TreatmentJourney, JOURNEYS, JOURNEY_KEYS,
+  ComparisonTable, COMPARE_ROWS, ReviewsWidget,
+});

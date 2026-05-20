@@ -1,8 +1,3 @@
-import React from 'react';
-import { Eyebrow, MLButton } from '../components.jsx';
-import { FeatureHero, ReviewsWidget } from '../features.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — Treatment Finder (quiz). Adaptive: compact (mobile) / full.
 
 const FINDER_Q = [
@@ -53,7 +48,7 @@ const TREATMENT_INFO = {
   design:     { title: 'Smile Design',       no: '05', from: '$240 consultation',    slug: 'design',     blurb: 'If unsure: sit with us for 45 minutes. Fully credited.' },
 };
 
-function Finder({ compact = false }) {
+function Finder({ compact = false, noHero = false, onResult }) {
   const t = useTheme();
   const [step, setStep] = React.useState(0);
   const [answers, setAnswers] = React.useState({});
@@ -81,15 +76,22 @@ function Finder({ compact = false }) {
   const isResults = step >= FINDER_Q.length;
   const progress = isResults ? 100 : Math.round((step / FINDER_Q.length) * 100);
 
+  // Notify parent of result for cross-component handoff (Plan page).
+  React.useEffect(() => {
+    if (isResults && onResult && ranked[0]) onResult(ranked[0]);
+  }, [isResults, ranked]);
+
   return (
     <div>
-      <FeatureHero
-        eyebrow="Treatment Finder"
-        title="Which path"
-        accent="is yours?"
-        lede="Four short questions. We will point to the one or two treatments that fit your goals — not the most expensive ones."
-        compact={compact}
-      />
+      {noHero ? null : (
+        <FeatureHero
+          eyebrow="Treatment Finder"
+          title="Which path"
+          accent="is yours?"
+          lede="Four short questions. We will point to the one or two treatments that fit your goals — not the most expensive ones."
+          compact={compact}
+        />
+      )}
 
       <section style={{
         padding: compact ? '24px 20px 64px' : '72px clamp(24px, 4vw, 72px) 120px',
@@ -271,4 +273,4 @@ function Finder({ compact = false }) {
   );
 }
 
-export { FINDER_Q, Finder, TREATMENT_INFO };
+Object.assign(window, { Finder, FINDER_Q, TREATMENT_INFO });

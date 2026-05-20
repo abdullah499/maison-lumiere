@@ -1,16 +1,3 @@
-import React from 'react';
-import { Monogram } from './components.jsx';
-import { NAV_LINKS } from './nav.jsx';
-import { Calculator } from './pages-features/calculator.jsx';
-import { Compare } from './pages-features/compare.jsx';
-import { Finder } from './pages-features/finder.jsx';
-import { Journey } from './pages-features/journey.jsx';
-import { Contact } from './pages/contact.jsx';
-import { Insurance } from './pages/insurance.jsx';
-import { Journal } from './pages/journal.jsx';
-import { Reviews } from './pages/reviews.jsx';
-import { nav, useTheme } from './tokens.jsx';
-
 // Maison Lumière — DESKTOP site chrome (top nav, big editorial footer).
 
 function DesktopHeader({ route }) {
@@ -23,10 +10,10 @@ function DesktopHeader({ route }) {
     }}>
       {/* Top utility row */}
       <div style={{
-        padding: '8px clamp(24px, 4vw, 64px)', display: 'flex', justifyContent: 'space-between',
-        alignItems: 'center', fontSize: 9.5, letterSpacing: '0.22em',
+        padding: '7px clamp(20px, 3.5vw, 56px)', display: 'flex', justifyContent: 'space-between',
+        alignItems: 'center', fontSize: 9, letterSpacing: '0.22em',
         textTransform: 'uppercase', color: t.sub, borderBottom: `1px solid ${t.rule}`,
-        fontFamily: t.body, gap: 24,
+        fontFamily: t.body, gap: 20,
       }}>
         <span style={{ whiteSpace: 'nowrap' }}>Est. 2018 · By appointment only</span>
         <div style={{ display: 'flex', gap: 22, whiteSpace: 'nowrap' }}>
@@ -35,21 +22,21 @@ function DesktopHeader({ route }) {
       </div>
       {/* Main nav row */}
       <div style={{
-        padding: '18px clamp(24px, 4vw, 64px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24,
+        padding: '12px clamp(18px, 3vw, 48px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14,
       }}>
-        <a href="#/home" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none', flexShrink: 0 }}>
-          <Monogram size={34} />
+        <a href="#/home" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', flexShrink: 0 }}>
+          <Monogram size={28} />
           <span style={{
-            fontFamily: t.display, fontSize: 15, color: t.ink,
-            letterSpacing: '0.24em', textTransform: 'uppercase', lineHeight: 1,
+            fontFamily: t.display, fontSize: 12.5, color: t.ink,
+            letterSpacing: '0.20em', textTransform: 'uppercase', lineHeight: 1,
           }}>Maison Lumière</span>
         </a>
-        <nav style={{ display: 'flex', gap: 'clamp(16px, 2vw, 32px)', flexShrink: 1, minWidth: 0 }}>
+        <nav style={{ display: 'flex', gap: 'clamp(8px, 1vw, 20px)', flexShrink: 1, minWidth: 0, justifyContent: 'center' }}>
           {NAV_LINKS.map((l) => {
             const active = route === l.id;
             return (
               <a key={l.id} href={`#/${l.id}`} style={{
-                fontSize: 10.5, letterSpacing: '0.22em', textTransform: 'uppercase',
+                fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase',
                 color: active ? t.accent.bg : t.ink, textDecoration: 'none',
                 fontStyle: active ? 'italic' : 'normal', fontFamily: t.body,
                 fontWeight: active ? 500 : 400, whiteSpace: 'nowrap',
@@ -61,8 +48,8 @@ function DesktopHeader({ route }) {
         </nav>
         <a href="#/contact" style={{
           background: t.accent.bg, color: t.accent.fg, textDecoration: 'none',
-          padding: '12px 22px', borderRadius: 999,
-          fontSize: 10.5, letterSpacing: '0.22em', textTransform: 'uppercase', fontWeight: 500,
+          padding: '9px 16px', borderRadius: 999,
+          fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 500,
           fontFamily: t.body, whiteSpace: 'nowrap', flexShrink: 0,
         }}>Book consultation</a>
       </div>
@@ -210,4 +197,4 @@ function DesktopFooter() {
   );
 }
 
-export { DesktopFooter, DesktopHeader };
+Object.assign(window, { DesktopHeader, DesktopFooter });

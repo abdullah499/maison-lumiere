@@ -1,8 +1,3 @@
-import React from 'react';
-import { Eyebrow, MLButton, SectionHead } from '../components.jsx';
-import { Header } from '../nav.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — Insurance verification tool (simplified: carrier + plan → coverage range).
 
 const CARRIERS = [
@@ -337,4 +332,4 @@ function Insurance() {
   );
 }
 
-export { Insurance, PLAN_COVERAGE, PLAN_TIERS };
+Object.assign(window, { Insurance, PLAN_COVERAGE, PLAN_TIERS });

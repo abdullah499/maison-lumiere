@@ -1,47 +1,9 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { DesktopFooter, DesktopHeader } from './desktop-nav.jsx';
-import { IOSDevice } from './ios-frame.jsx';
-import { Drawer, Footer, Header } from './nav.jsx';
-import { DHome } from './pages-desktop/home.jsx';
-import { DAbout, DServiceDetail, DServices } from './pages-desktop/services-about.jsx';
-import { DContact, DInsurance, DJournal, DReviews } from './pages-desktop/tools.jsx';
-import { Calculator } from './pages-features/calculator.jsx';
-import { Compare } from './pages-features/compare.jsx';
-import { Finder } from './pages-features/finder.jsx';
-import { Gallery } from './pages-features/gallery.jsx';
-import { Journey } from './pages-features/journey.jsx';
-import { Landing } from './pages-features/landing.jsx';
-import { About } from './pages/about.jsx';
-import { Contact } from './pages/contact.jsx';
-import { Home } from './pages/home.jsx';
-import { Insurance } from './pages/insurance.jsx';
-import { Journal } from './pages/journal.jsx';
-import { Reviews } from './pages/reviews.jsx';
-import { ServiceDetail } from './pages/service-detail.jsx';
-import { Services } from './pages/services.jsx';
-import { ACCENTS, ThemeProvider, useHashRoute, useTheme } from './tokens.jsx';
-import { TweakRadio, TweakRow, TweakSection, TweaksPanel, useTweaks } from './tweaks-panel.jsx';
-import './image-slot.js';
-
 // Maison Lumière — app shell. Hash router + responsive device frame + Tweaks.
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "accent": "bordeaux",
-  "device": "auto"
+  "device": "desktop"
 }/*EDITMODE-END*/;
-
-// Hook that tracks whether the viewport is narrow enough to be treated as mobile.
-function useViewportIsMobile(breakpoint = 900) {
-  const get = () => typeof window !== 'undefined' && window.innerWidth < breakpoint;
-  const [isMobile, setIsMobile] = React.useState(get);
-  React.useEffect(() => {
-    const onResize = () => setIsMobile(get());
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, [breakpoint]);
-  return isMobile;
-}
 
 // ─── Routers ───────────────────────────────────────────────────────────
 function MobilePageRouter() {
@@ -55,11 +17,13 @@ function MobilePageRouter() {
     case 'reviews':    return <Reviews />;
     case 'journal':    return <Journal />;
     case 'contact':    return <Contact />;
+    case 'plan':       return <PlanYourTreatment compact />;
+    case 'journey':    return <TreatmentJourneyPage compact />;
+    case 'stories':    return <PatientStories compact />;
     case 'finder':     return <Finder compact />;
     case 'calculator': return <Calculator compact />;
     case 'compare':    return <Compare compact />;
     case 'gallery':    return <Gallery compact />;
-    case 'journey':    return <Journey compact />;
     case 'landing':    return <Landing compact />;
     case 'home':
     default:           return <Home />;
@@ -77,11 +41,13 @@ function DesktopPageRouter() {
     case 'reviews':    return <DReviews />;
     case 'journal':    return <DJournal />;
     case 'contact':    return <DContact />;
+    case 'plan':       return <PlanYourTreatment />;
+    case 'journey':    return <TreatmentJourneyPage />;
+    case 'stories':    return <PatientStories />;
     case 'finder':     return <Finder />;
     case 'calculator': return <Calculator />;
     case 'compare':    return <Compare />;
     case 'gallery':    return <Gallery />;
-    case 'journey':    return <Journey />;
     case 'landing':    return <Landing />;
     case 'home':
     default:           return <DHome />;
@@ -180,7 +146,7 @@ function DesktopShell() {
   const t = useTheme();
   const [route] = useHashRoute();
   return (
-    <div style={{ width: '100%', background: t.bg, color: t.ink, fontFamily: t.body }}>
+    <div style={{ width: '100%', minHeight: '100vh', background: t.bg, color: t.ink, fontFamily: t.body }}>
       <DesktopHeader route={route} />
       <DesktopPageRouter />
       <DesktopFooter />
@@ -192,19 +158,19 @@ function DesktopShell() {
 function App() {
   const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
   const accentKey = ACCENTS[tweaks.accent] ? tweaks.accent : 'bordeaux';
-  const viewportIsMobile = useViewportIsMobile(900);
-  const isMobile = tweaks.device === 'mobile' ? true
-                 : tweaks.device === 'desktop' ? false
-                 : viewportIsMobile;
-  // True mobile viewport: skip the simulated iOS frame and render the mobile
-  // page directly. The iOS frame is a presentation device for desktop demos.
-  const useNativeMobile = isMobile && viewportIsMobile;
+  // URL overrides (used by Responsive Mockup composition): ?device=mobile|desktop &bare=1
+  const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams();
+  const urlDevice = urlParams.get('device');
+  const bare = urlParams.get('bare') === '1';
+  const isMobile = urlDevice ? urlDevice === 'mobile' : (tweaks.device !== 'desktop');
 
   return (
     <ThemeProvider accentKey={accentKey}>
       {isMobile ? (
-        useNativeMobile ? (
-          <MobileShell />
+        bare ? (
+          <div style={{ width: '100%', height: '100vh', background: '#1a1416' }}>
+            <MobileShell />
+          </div>
         ) : (
           <div style={{
             minHeight: '100vh', width: '100%',
@@ -221,6 +187,7 @@ function App() {
         <DesktopShell />
       )}
 
+      {!bare && (
       <TweaksPanel title="Tweaks">
         <TweakSection label="Accent color">
           <TweakRadio
@@ -250,7 +217,6 @@ function App() {
             label="View"
             value={tweaks.device}
             options={[
-              { value: 'auto',    label: 'Auto' },
               { value: 'mobile',  label: 'Mobile' },
               { value: 'desktop', label: 'Desktop' },
             ]}
@@ -258,6 +224,7 @@ function App() {
           />
         </TweakSection>
       </TweaksPanel>
+      )}
     </ThemeProvider>
   );
 }

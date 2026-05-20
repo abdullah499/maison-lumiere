@@ -1,17 +1,3 @@
-import React from 'react';
-import { BeforeAfter, Eyebrow, MLButton, Ornament, Stars, Stripe } from '../components.jsx';
-import { Calculator } from '../pages-features/calculator.jsx';
-import { Compare } from '../pages-features/compare.jsx';
-import { Finder } from '../pages-features/finder.jsx';
-import { Journey } from '../pages-features/journey.jsx';
-import { TEAM } from '../pages/about.jsx';
-import { Home } from '../pages/home.jsx';
-import { Insurance } from '../pages/insurance.jsx';
-import { Journal, POSTS } from '../pages/journal.jsx';
-import { REVIEWS } from '../pages/reviews.jsx';
-import { SERVICES } from '../pages/services.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — DESKTOP Home page. Full editorial composition.
 
 function DHome() {
@@ -572,4 +558,4 @@ function DHome() {
   );
 }
 
-export { DHome };
+Object.assign(window, { DHome });

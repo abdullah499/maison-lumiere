@@ -1,9 +1,3 @@
-import React from 'react';
-import { MLButton } from '../components.jsx';
-import { FeatureHero } from '../features.jsx';
-import { Insurance } from '../pages/insurance.jsx';
-import { useTheme } from '../tokens.jsx';
-
 // Maison Lumière — Custom Cost Calculator. Adaptive layout.
 
 const CALC_SERVICES = [
@@ -59,10 +53,25 @@ const CALC_PAYMENTS = [
   { value: 'months24', label: '24 months',         months: 24, apr: 0.05, discount: 0,    note: 'via CareCredit · 5% APR' },
 ];
 
-function Calculator({ compact = false }) {
+function Calculator({ compact = false, noHero = false, preselect }) {
   const t = useTheme();
-  const [picked, setPicked] = React.useState({ veneers: { qty: 6, material: 'em' } });
+  const initialPicked = React.useMemo(() => {
+    if (preselect && CALC_SERVICES.find((s) => s.key === preselect)) {
+      const svc = CALC_SERVICES.find((s) => s.key === preselect);
+      return { [preselect]: { qty: svc.defaultQty, material: svc.materials[0].value } };
+    }
+    return { veneers: { qty: 6, material: 'em' } };
+  }, [preselect]);
+  const [picked, setPicked] = React.useState(initialPicked);
   const [payment, setPayment] = React.useState('split3');
+
+  // Update picked when preselect changes (handoff from Finder).
+  React.useEffect(() => {
+    if (preselect && CALC_SERVICES.find((s) => s.key === preselect) && !picked[preselect]) {
+      const svc = CALC_SERVICES.find((s) => s.key === preselect);
+      setPicked((p) => ({ ...p, [preselect]: { qty: svc.defaultQty, material: svc.materials[0].value } }));
+    }
+  }, [preselect]);
 
   const togglePick = (key) => {
     if (picked[key]) {
@@ -97,13 +106,15 @@ function Calculator({ compact = false }) {
 
   return (
     <div>
-      <FeatureHero
-        eyebrow="Cost Calculator"
-        title="Build the plan,"
-        accent="see the price."
-        lede="Pick the treatments you are weighing, choose materials, and we will show a transparent estimate with payment plans — before you set foot in the door."
-        compact={compact}
-      />
+      {noHero ? null : (
+        <FeatureHero
+          eyebrow="Cost Calculator"
+          title="Build the plan,"
+          accent="see the price."
+          lede="Pick the treatments you are weighing, choose materials, and we will show a transparent estimate with payment plans — before you set foot in the door."
+          compact={compact}
+        />
+      )}
 
       <section style={{
         padding: compact ? '24px 20px 64px' : '72px clamp(24px, 4vw, 72px) 120px',
@@ -354,4 +365,4 @@ function Calculator({ compact = false }) {
   );
 }
 
-export { CALC_PAYMENTS, CALC_SERVICES, Calculator };
+Object.assign(window, { Calculator, CALC_SERVICES, CALC_PAYMENTS });
