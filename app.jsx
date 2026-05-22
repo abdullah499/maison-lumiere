@@ -162,12 +162,24 @@ function App() {
   const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams();
   const urlDevice = urlParams.get('device');
   const bare = urlParams.get('bare') === '1';
-  const isMobile = urlDevice ? urlDevice === 'mobile' : (tweaks.device !== 'desktop');
+
+  // Real-viewport detection: an actual phone auto-gets the mobile layout,
+  // regardless of the Tweaks default. ?device= still overrides it (used by
+  // the Responsive Mockup composition).
+  const [narrowViewport, setNarrowViewport] = React.useState(
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+  React.useEffect(() => {
+    const onResize = () => setNarrowViewport(window.innerWidth < 768);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  const isMobile = urlDevice ? urlDevice === 'mobile' : narrowViewport;
 
   return (
     <ThemeProvider accentKey={accentKey}>
       {isMobile ? (
-        bare ? (
+        (bare || narrowViewport) ? (
           <div style={{ width: '100%', height: '100vh', background: '#1a1416' }}>
             <MobileShell />
           </div>
